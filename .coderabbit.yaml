@@ -1,0 +1,21 @@
+language: "ko-KR"
+reviews:
+  profile: "chill"
+  auto_review:
+    enabled: true
+  path_filters:
+    - "!**/target/**"
+  path_instructions:
+    - path: "src/main/**/*.java"
+      instructions: |
+        JPA 영속성 컨텍스트, 연관관계 매핑, N+1, 트랜잭션 경계와 관련된 문제를 중심으로 리뷰한다.
+        실험/재현 코드이므로 과도한 추상화나 불필요한 설계 제안은 지양한다.
+    - path: "src/test/**/*.java"
+      instructions: |
+        SQL 로그/Hibernate Statistics로 실제 동작(1차 캐시, 변경 감지, 쓰기 지연)을 검증하는지 확인한다.
+    - path: "evidence/**/*.md"
+      instructions: |
+        '## 변경', '## 검증', '## 선택 근거', '## 근거형 질문', '## 리뷰 반영' 항목이 모두 채워졌는지,
+        TODO placeholder가 남아있지 않은지 확인한다.
+chat:
+  auto_reply: true
